@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketing-sales-system"
+version = "1.0.0"
+description = "A modern, secure marketing & sales management system with a CLI and a web dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aashish Bharti", email = "aashish@marketdoctorsonline.com" }]
+keywords = ["sales", "marketing", "dashboard", "flask", "inventory", "crm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Framework :: Flask",
+  "Topic :: Office/Business",
+]
+dependencies = [
+  "Flask>=3.0,<4.0",
+  "SQLAlchemy>=2.0,<3.0",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+mysql = ["PyMySQL>=1.1"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
+
+[project.scripts]
+marketing-sales = "marketing_sales_system.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/aashishbharti04/marketing-sales-system"
+Repository = "https://github.com/aashishbharti04/marketing-sales-system"
+Issues = "https://github.com/aashishbharti04/marketing-sales-system/issues"
+
+[tool.setuptools.packages.find]
+include = ["marketing_sales_system*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

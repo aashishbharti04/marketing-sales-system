@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Marketing &amp; Sales System{% endblock %}
+
+{% block body %}
+<div class="app-shell" data-csrf="{{ csrf_token }}">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo" aria-hidden="true">📊</span>
+      <span class="sidebar__title">Sales&nbsp;System</span>
+    </div>
+    <nav class="sidebar__nav">
+      <button class="nav-link is-active" data-view="overview"><span aria-hidden="true">🏠</span> Overview</button>
+      <button class="nav-link" data-view="customers"><span aria-hidden="true">👥</span> Customers</button>
+      <button class="nav-link" data-view="products"><span aria-hidden="true">📦</span> Products</button>
+      <button class="nav-link" data-view="orders"><span aria-hidden="true">🛒</span> Orders</button>
+      <button class="nav-link" data-view="order-details"><span aria-hidden="true">🚚</span> Deliveries</button>
+      <button class="nav-link" data-view="cancellations"><span aria-hidden="true">✖️</span> Cancellations</button>
+    </nav>
+    <div class="sidebar__foot">
+      <a class="nav-link" href="{{ url_for('pages.logout') }}"><span aria-hidden="true">🚪</span> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle navigation" aria-controls="sidebar">☰</button>
+      <h1 class="topbar__title" id="view-title">Overview</h1>
+      <div class="topbar__actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon" aria-hidden="true">🌗</span>
+        </button>
+        <span class="topbar__user" title="Signed in">👤 {{ session.get('user') }}</span>
+      </div>
+    </header>
+
+    <main id="main" class="view">
+      <!-- Overview -->
+      <section class="panel" data-panel="overview">
+        <div class="stat-grid" id="stat-grid" aria-live="polite">
+          <!-- Skeletons injected by JS -->
+        </div>
+        <div class="overview-hint card">
+          <h2>Welcome 👋</h2>
+          <p>Use the sidebar to manage <strong>customers</strong>, <strong>products</strong>,
+             <strong>orders</strong>, <strong>deliveries</strong> and <strong>cancellations</strong>.
+             All data is validated and stored securely.</p>
+        </div>
+      </section>
+
+      <!-- Data panels (one template, rendered per resource) -->
+      {% set resources = [
+        ('customers', 'Customers', 'Add customer'),
+        ('products', 'Products', 'Add product'),
+        ('orders', 'Orders', 'Place order'),
+        ('order-details', 'Deliveries', 'Add delivery'),
+        ('cancellations', 'Cancellations', 'New cancellation')
+      ] %}
+      {% for key, label, action in resources %}
+      <section class="panel is-hidden" data-panel="{{ key }}">
+        <div class="panel__head">
+          <h2>{{ label }}</h2>
+          <button class="btn btn--primary" data-add="{{ key }}">+ {{ action }}</button>
+        </div>
+        <div class="table-wrap card">
+          <div class="table-state" data-state="{{ key }}"></div>
+          <table class="data-table" data-table="{{ key }}">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      {% endfor %}
+    </main>
+
+    {% include "partials/footer.html" %}
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-backdrop is-hidden" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h2 id="modal-title">Add</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close dialog">✕</button>
+      </div>
+      <form id="modal-form" class="modal__form" novalidate></form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-stack" id="toast-stack" aria-live="assertive" aria-atomic="true"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

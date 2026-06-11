@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="{% block description %}Marketing & Sales System — a modern dashboard to manage customers, products, orders and cancellations.{% endblock %}" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="Marketing & Sales System" />
+  <meta property="og:description" content="Manage customers, products, orders and cancellations from one clean dashboard." />
+  <meta property="og:type" content="website" />
+
+  <title>{% block title %}Marketing &amp; Sales System{% endblock %}</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <!-- Set theme before paint to avoid a flash of the wrong theme. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefers = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', saved || prefers);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% block body %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Runtime dependencies
+Flask>=3.0,<4.0
+SQLAlchemy>=2.0,<3.0
+python-dotenv>=1.0
+# Optional: enable MySQL by setting DATABASE_URL=mysql+pymysql://...
+PyMySQL>=1.1
