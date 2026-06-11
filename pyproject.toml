@@ -41,6 +41,9 @@ include = ["marketing_sales_system*"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# The original scripts are preserved verbatim for reference and are intentionally
+# not linted/formatted.
+extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -49,3 +52,6 @@ ignore = ["E501"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# Ensure the package is importable when pytest is invoked directly (CI),
+# not just via `python -m pytest`.
+pythonpath = ["."]
